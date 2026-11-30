@@ -9,6 +9,8 @@ import tiktokIcon from "../assets/icons/tiktok-brands-solid-full.svg";
 import whatsappIcon from "../assets/icons/whatsapp-brands-solid-full.svg";
 import youtubeIcon from "../assets/icons/youtube-brands-solid-full.svg";
 import isotype from "../assets/isotype.svg";
+import bloomBoardLogo from "../assets/apps/bloom-board.png";
+import timpLogo from "../assets/apps/timp.png";
 
 // Formulario de leads (Google Forms): el usuario deja sus datos y el
 // equipo le contacta para resolver dudas, agendar citas, etc.
@@ -23,6 +25,29 @@ const WHATSAPP_URL = `https://wa.me/${PHONE}?text=${encodeURIComponent(
 const MAPS_DIR_URL =
   "https://www.google.com/maps/dir/?api=1&destination=Bloom+Fitness+Plaza+M%C3%BAsico+Ibars+5+Mislata";
 const REVIEW_URL = "https://g.page/r/CQcE03LnZQAaEAE/review";
+
+// Apps para socios. Bloom Board: entrenamientos, dietas y seguimiento.
+// Timp: reservas y pagos (a futuro todo pasará a Bloom Board).
+// El acento (brillo de los botones al pasar el ratón) es el azul de cada
+// icono, aclarado un poco para que se vea sobre el fondo negro.
+const apps = [
+  {
+    name: "Bloom Board",
+    tagline: "Tus entrenamientos, dietas y progreso",
+    appStore: "https://apps.apple.com/app/bloom-board-rutinas-de-gym/id6839601939",
+    playStore: "https://play.google.com/store/apps/details?id=pro.bloomboard.app",
+    accent: "#2f66d6",
+    logo: bloomBoardLogo,
+  },
+  {
+    name: "Timp",
+    tagline: "Reservas de clases y pagos",
+    appStore: "https://apps.apple.com/es/app/timp/id932832568",
+    playStore: "https://play.google.com/store/apps/details?id=com.timp&hl=es",
+    accent: "#1a6fe0",
+    logo: timpLogo,
+  },
+];
 
 // Redes sociales (icono blanco, acento en hover)
 const socials = [
@@ -66,7 +91,7 @@ const socials = [
 
 <Layout
   title="Accesos | Bloom Fitness Mislata"
-  description="Todos los enlaces de Bloom Fitness en un solo sitio: información, reseñas, web oficial, WhatsApp y redes sociales. Tu centro de entrenamiento, fisioterapia y nutrición en Mislata."
+  description="Todos los enlaces de Bloom Fitness en un solo sitio: información, reseñas, apps para socios, web oficial, WhatsApp y redes sociales. Tu centro de entrenamiento, fisioterapia y nutrición en Mislata."
   keywords="bloom fitness enlaces, accesos bloom fitness, contacto gimnasio Mislata, reseña bloom fitness, redes sociales bloom fitness"
 >
   <main
@@ -200,6 +225,74 @@ const socials = [
         </a>
       </div>
 
+      <!-- ── Apps para socios ── -->
+      <!-- data-os lo pone el script de abajo: en iOS/Android solo se ve la
+           tienda del propio móvil; en escritorio se ven las dos. -->
+      <section class="apps mt-8" aria-labelledby="apps-title" data-apps>
+        <h2 id="apps-title" class="section-label reveal" style="animation-delay:200ms">
+          Apps para socios
+        </h2>
+        <div class="mt-3 flex flex-col gap-3">
+          {
+            apps.map((app, i) => (
+              <div
+                class="app-card reveal"
+                style={`--accent:${app.accent};animation-delay:${230 + i * 50}ms`}
+              >
+                <div class="flex items-center gap-[0.9rem]">
+                  <Image
+                    src={app.logo}
+                    alt=""
+                    width={88}
+                    height={88}
+                    class="app-icon"
+                    loading="lazy"
+                  />
+                  <span class="link-body">
+                    <span class="link-title">{app.name}</span>
+                    <span class="link-sub">{app.tagline}</span>
+                  </span>
+                </div>
+                <div class="mt-3 flex gap-2">
+                  <a
+                    href={app.appStore}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="store-btn"
+                    data-store="ios"
+                    aria-label={`Descargar ${app.name} en el App Store`}
+                  >
+                    <svg class="h-5 w-5 shrink-0" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
+                      <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" />
+                    </svg>
+                    <span class="store-text">
+                      <span class="store-kicker">Descargar en el</span>
+                      <span class="store-name">App Store</span>
+                    </span>
+                  </a>
+                  <a
+                    href={app.playStore}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="store-btn"
+                    data-store="android"
+                    aria-label={`Descargar ${app.name} en Google Play`}
+                  >
+                    <svg class="h-[1.1rem] w-[1.1rem] shrink-0" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">
+                      <path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z" />
+                    </svg>
+                    <span class="store-text">
+                      <span class="store-kicker">Disponible en</span>
+                      <span class="store-name">Google Play</span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
       <!-- ── Enlaces ── -->
       <div class="mt-6 flex flex-col gap-3">
         <!-- WhatsApp -->
@@ -208,7 +301,7 @@ const socials = [
           target="_blank"
           rel="noopener noreferrer"
           class="link-row reveal"
-          style="--accent:#25D366;animation-delay:210ms"
+          style="--accent:#25D366;animation-delay:310ms"
         >
           <span class="link-chip">
             <Image src={whatsappIcon} alt="" class="h-5 w-5 brightness-0 invert" loading="lazy" />
@@ -226,7 +319,7 @@ const socials = [
           target="_blank"
           rel="noopener noreferrer"
           class="link-row reveal"
-          style="--accent:#25D366;animation-delay:240ms"
+          style="--accent:#25D366;animation-delay:340ms"
         >
           <span class="link-chip">
             <Image src={whatsappIcon} alt="" class="h-5 w-5 brightness-0 invert" loading="lazy" />
@@ -244,7 +337,7 @@ const socials = [
           target="_blank"
           rel="noopener noreferrer"
           class="link-row reveal"
-          style="--accent:#ed6d35;animation-delay:270ms"
+          style="--accent:#ed6d35;animation-delay:370ms"
         >
           <span class="link-chip">
             <svg
@@ -275,7 +368,7 @@ const socials = [
               target="_blank"
               rel="noopener noreferrer"
               class="link-row reveal"
-              style={`--accent:${s.accent};animation-delay:${330 + i * 60}ms`}
+              style={`--accent:${s.accent};animation-delay:${430 + i * 60}ms`}
             >
               <span class="link-chip">
                 <Image src={s.icon} alt="" class="h-5 w-5 brightness-0 invert" loading="lazy" />
@@ -298,7 +391,7 @@ const socials = [
         target="_blank"
         rel="noopener noreferrer"
         class="reveal mt-7 flex items-center justify-center gap-2 text-center text-sm text-gray-500 transition-colors duration-200 hover:text-(--color-orange-strong)"
-        style="animation-delay:600ms"
+        style="animation-delay:700ms"
       >
         <svg
           class="h-4 w-4 shrink-0"
@@ -315,14 +408,113 @@ const socials = [
         Plaza Músico Ibars, 5 · Mislata — Cómo llegar
       </a>
 
-      <p class="reveal mt-6 text-center text-xs text-gray-600" style="animation-delay:660ms">
+      <p class="reveal mt-6 text-center text-xs text-gray-600" style="animation-delay:760ms">
         © {new Date().getFullYear()} Bloom Fitness
       </p>
     </div>
   </main>
 </Layout>
 
+<script>
+  // Marca la sección de apps con el sistema del visitante para enseñarle solo
+  // su tienda. iPadOS se presenta como Mac, así que se detecta por el táctil.
+  // Sin detección (escritorio, o sin JS) se ven ambas tiendas.
+  function tagStorePlatform() {
+    const section = document.querySelector<HTMLElement>("[data-apps]");
+    if (!section) return;
+    const ua = navigator.userAgent;
+    const isIOS =
+      /iPhone|iPad|iPod/i.test(ua) ||
+      (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
+    if (isIOS) section.dataset.os = "ios";
+    else if (isAndroid) section.dataset.os = "android";
+  }
+  document.addEventListener("astro:page-load", tagStorePlatform);
+</script>
+
 <style>
+  /* ── Apps para socios ── */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: #6b7280;
+  }
+  .section-label::before,
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .app-card {
+    padding: 0.85rem 1rem 1rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.035);
+    backdrop-filter: blur(6px);
+  }
+  .app-icon {
+    height: 2.75rem;
+    width: 2.75rem;
+    flex-shrink: 0;
+    border-radius: 0.7rem;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.12),
+      0 6px 20px -8px var(--accent);
+  }
+
+  .store-btn {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #000;
+    color: #fff;
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .store-btn:hover {
+    border-color: color-mix(in srgb, var(--accent) 75%, transparent);
+    box-shadow: 0 0 24px -10px var(--accent);
+  }
+  .store-btn:active {
+    transform: scale(0.97);
+  }
+  .store-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .store-kicker {
+    font-size: 0.6rem;
+    color: #9ca3af;
+  }
+  .store-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .apps[data-os="ios"] .store-btn[data-store="android"],
+  .apps[data-os="android"] .store-btn[data-store="ios"] {
+    display: none;
+  }
+
   /* ── Filas de enlace (estilo linktree) ── */
   .link-row {
     display: flex;
