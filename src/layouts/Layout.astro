@@ -10,8 +10,8 @@ export interface Props {
   ogType?: string;
 }
 
-import favicon from "../assets/favicon.ico";
 import ogImage from "../assets/banner.webp";
+import favicon from "../assets/favicon.ico";
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const siteTitle =
@@ -194,20 +194,7 @@ const ogType = Astro.props.ogType || "website";
       }
     </script>
     <ClientRouter />
-    <script>
-      function loadScript(a) {
-        var b = document.getElementsByTagName("head")[0],
-          c = document.createElement("script");
-        ((c.type = "text/javascript"),
-          (c.src = "https://tracker.metricool.com/resources/be.js"),
-          (c.onreadystatechange = a),
-          (c.onload = a),
-          b.appendChild(c));
-      }
-      loadScript(function () {
-        beTracker.t({ hash: "b4964934d0e28bd49fb6b4cd4ae3c2bf" });
-      });
-    </script>
+    <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"b2d35887dfc607a506c1f737a0a67c37"})});</script>
   </head>
   <body>
     <slot />
